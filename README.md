@@ -62,7 +62,7 @@ At O(ε³) the four-loop terms add, to C_T/C_{T,S} (a word like `aabcbc` stands 
 and, to C_J/C_{J,ψ}, the 52 non-zero four-loop terms of paper eq. (D.1) plus the two odd-loop terms below. y* is then needed to O(ε³) in the two-loop invariants, and λ* to O(ε²).
 
 - **Machine-readable form.** The four-dimensional-algebra coefficients are in `results/coefficients*.json` and frozen in `ctcj/formulas.py` and `ctcj/formulas4.py`; the odd-loop coefficients are `KAPPA_T_ODD` and `KAPPA_J_ODD` in `ctcj/formulas4.py`. `matrix/ct3.tex` and `matrix/cj3.tex` are the paper's O(ε³) equations verbatim, including the odd-loop terms. The ⟨JJ⟩ basis (48 y⁶, 6 y⁴λ, 4 y²λ², 3 λ³) and its 87 Ward relations are in `data/basis4_J.json` and `data/relations4_J.json`.
-- **The last C_T term and the corresponding C_J terms** come from fermion loops with an odd number of Yukawa vertices. They vanish for every theory obtained from four dimensions, and in three-dimensional-only theories they are fixed by 𝒩=1 supersymmetry ([`ODD_LOOPS.md`](ODD_LOOPS.md)).
+- **The last C_T term and the corresponding C_J terms** come from fermion loops with an odd number of Yukawa vertices. They vanish for every theory obtained from four dimensions, and in three-dimensional-only theories we fix them by assuming that the 𝒩=1 supersymmetry relations of d = 3 hold at each order in ε ([`ODD_LOOPS.md`](ODD_LOOPS.md)).
 
 ## Evaluating any theory
 
@@ -156,7 +156,7 @@ python3 reproduce.py --integrals 8         # everything, including every integra
 
 ## Caveats
 
-- **Three-dimensional-only theories.** The odd fermion loops are computed in a continuation that 𝒩=1 supersymmetry selects. For non-supersymmetric 3d-only theories the same continuation is used, as part of the scheme. The odd invariants must be evaluated with the theory's actual three-dimensional flavor structure ([`ODD_LOOPS.md`](ODD_LOOPS.md)).
+- **Three-dimensional-only theories.** The odd fermion loops are computed in the continuation for which the 𝒩=1 supersymmetry relations of d = 3 hold at each order in ε. This is an assumption, supported by its consistency at several fixed points but not proved. For non-supersymmetric 3d-only theories the same continuation is used, as part of the scheme. The odd invariants must be evaluated with the theory's actual three-dimensional flavor structure ([`ODD_LOOPS.md`](ODD_LOOPS.md)).
 - **γ₅.** Chirality is carried by the flavor matrices (JOS convention). Parity-odd pieces of a single fermion loop cannot contribute to ⟨TT⟩ or ⟨JJ⟩ at this order; this is argued, not computed.
 - **β-functions.** MS-bar throughout. The three-loop γ_φ and γ_ψ are taken in their symmetric form, as in Zerf et al.
 - **Padé estimates.** The quoted d = 3 ranges are the spread of pole-free approximants, not error bars. The 𝒩=2 point, where the answer is exact, is the calibration.
