@@ -84,6 +84,7 @@ Worked examples, each under a minute, are in `examples/`: chiral Ising (N = 1–
 |---|---|
 | `results/results.md` | the O(ε²) formulas, closed forms for the chiral Ising, XY and Heisenberg models, the check table |
 | `results/paper_tables.md` | chiral models through ε³; the U(1) current vs the R-current at the 𝒩=2 point; graphene and topological-insulator conductivities; the Gross–Neveu–Yukawa 1/N² coefficients |
+| `results/ftilde_flavor.md` | C_J of flavor currents from F̃-maximization, compared with the four-loop formula |
 | `results/liendo_rong.md` | the 𝒩=1 fixed points of Liendo and Rong |
 | `results/matrix_models.md` | the matrix GNY models and their planar limit (see [`matrix/README.md`](matrix/README.md)) |
 | `results/pade_3d.md`, `pade_3d.pdf` | estimates in d = 3 from two-sided Padé approximants |
@@ -109,6 +110,7 @@ All run automatically and all pass:
 - **Poles and logs.** All poles cancel separately in every invariant, and log μ²x² drops out at fixed points, at every order.
 - **Known results.** O(n) Wilson–Fisher through ε³ (C_T from Osborn–Stergiou, C_J from the analytic bootstrap); large-N Gross–Neveu C_T1 and C_J1 through ε³ (Diab et al.); FGKT at O(ε).
 - **𝒩=2 supersymmetry.** C_J^R/C_J,free^R = C_T/C_T,free through ε³ at chiral XY with N = 2, and there C_J/C_J,free of the U(1) current equals 9(d−2)/((d−1)(d+2)) C_T/C_T,free exactly.
+- **F̃-maximization.** C_J of five flavor currents at fixed points with four supercharges, including unequal R-charges, agrees through ε³ with the second derivative of F̃ (Giombi–Klebanov), assumed to give C_J between d = 3 and d = 4.
 - **𝒩=1 supersymmetry.** The supercurrent and the fermionic partner of a flavor current, computed through four loops with their own diagrams, projectors and Fourier transforms, give C_S = C_T at five points and C_j = C_J at two ([`ODD_LOOPS.md`](ODD_LOOPS.md)).
 - **Inputs.** The ⟨JJ⟩ Ward relations hold on random U(1) and SU(2) theories. The three-loop β-functions of JOS reproduce Zerf et al. and 𝒩=1 relations on random superpotentials; changing any of their 81 coefficients fails a check.
 - **Independent paths.** The two-loop and large-N ⟨TT⟩ values match an earlier, partially independent computation (reference values in `ctcj/checks.py`). `matrix/` evaluates the formulas exactly as printed in the paper.
@@ -123,7 +125,8 @@ pip install -r requirements.txt
 python3 scripts/compute_results.py      # C_T, C_J through O(eps^2), models, checks (~3 min)
 python3 scripts/compute_results4.py     # C_T at O(eps^3) + checks
 python3 scripts/compute_results4J.py    # C_J at O(eps^3) + checks (~6 min)
-python3 scripts/paper_tables.py         # chiral models, N=2 R-current, conductivities, 1/N^2 (~3 min)
+python3 scripts/paper_tables.py         # chiral models, N=2 R-current, conductivities, 1/N^2 (~5 min)
+python3 scripts/ftilde_flavor.py        # C_J of flavor currents from F-tilde maximization (~10 s)
 ```
 
 Recomputing the integrals needs [FORM](https://www.nikhef.nl/~form) 5.0.2 and [Forcer](https://github.com/benruijl/forcer); [`INSTALL_FORM.md`](INSTALL_FORM.md) has instructions for Linux, macOS and Windows (WSL):

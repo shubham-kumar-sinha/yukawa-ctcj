@@ -61,6 +61,7 @@ steps += [("four-loop <JJ> basis, decomposition, insertions", ["scripts/decompos
           ("C_T at O(eps^3), checks", ["scripts/compute_results4.py"]),
           ("C_J at O(eps^3), checks incl. N=2 SUSY", ["scripts/compute_results4J.py"]),
           ("three-loop beta functions (JOS) checks", ["scripts/check_betas3.py"]),
+          ("C_J of flavor currents from F-tilde maximization", ["scripts/ftilde_flavor.py"]),
           ("three-loop chiral GNY functions (Zerf et al.) checks", ["scripts/check_gny3loop.py"]),
           ("one-loop walkthrough (free C_T, C_J)", ["scripts/walkthrough_one_loop.py"])]
 if not args.fast:
@@ -104,7 +105,7 @@ def same(rel):
 compare = ["results/coefficients.json", "results/coefficients4_T.json", "results/coefficients4_J.json",
            "data/basis4_J.json", "data/relations4_J.json", "data/diagrams4_J.json", "results/liendo_rong.md",
            "results/gscheme_totals.md", "results/diagram_catalogue.csv", "results/gscheme4.tex", "results/diagram_counts.tex",
-           "results/paper_tables.md", "results/matrix_models.md",
+           "results/paper_tables.md", "results/ftilde_flavor.md", "results/matrix_models.md",
            "results/odd_traces.md", "results/supercurrent_eps2.md", "results/supercurrent_ising.md",
            "results/supercurrent_eps3.md", "results/supercurrent_jj.md"]
 if not args.fast:

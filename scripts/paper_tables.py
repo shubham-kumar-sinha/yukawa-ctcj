@@ -5,8 +5,9 @@
   2. the N = 2 point of chiral XY: C_J of the U(1) current equals 9(d-2)/((d-1)(d+2)) times C_T/C_T,free, exactly
      through eps^3 (the U(1) current is three times the superconformal R-current only at the interacting point);
   3. the universal conductivity sigma/sigma_free = C_J/C_J,free of the fermion-number current, at N = 8 and N = 4,
-     from pole-free two-sided Pade approximants with the free value at d = 2, and the large-N validation at N = 400;
-  4. the exact conductivity at the supersymmetric semimetal-superconductor transition;
+     from pole-free Pade approximants for every order of the input, with and without the free value at d = 2, and the
+     large-N validation at N = 400;
+  4. the exact conductivity at the supersymmetric semimetal-superconductor transitions (one and three Dirac cones);
   5. the 1/N and 1/N^2 coefficients of C_T and C_J for the Gross-Neveu-Yukawa model, through eps^3.
 
 Writes results/paper_tables.md.  The exit code is non-zero if a check fails.  (~2 min)"""
@@ -91,33 +92,52 @@ def number_current(model):
     return np.eye(n, dtype=complex), np.zeros((ns[model], ns[model]))
 
 
-def sigma(model, N):
-    s = series(model, N, "J", current=number_current(model))
-    a = num(s)
-    vals = [v for _, v in all_pades(a, [1.0])]
-    return a, vals
+def conductivity(model, N):
+    """Series coefficients and the pole-free approximants at d = 3 for each input."""
+    a = num(series(model, N, "J", current=number_current(model)))
+    v = lambda pades: [x for _, x in pades]
+    rows = {"eps and d=2": v(all_pades(a[:2], [1.0])), "eps^2 and d=2": v(all_pades(a[:3], [1.0])),
+            "eps^3 and d=2": v(all_pades(a, [1.0])), "eps^3 only": v(all_pades(a, []))}
+    if model == "chiral Ising" and N > 2:                  # 2 + eps series of Diab et al. (as in scripts/pade3d.py)
+        rows["eps^3 and 2+eps"] = v(all_pades(a, [1.0, -1 / (N - 2), -1 / (2 * (N - 2)**2)]))
+    rows["estimate"] = [x for k in rows if k.startswith("eps^3") for x in rows[k]]
+    return a, rows
+
+
+def f3(x):
+    from decimal import Decimal, ROUND_HALF_UP
+    return str(Decimal(f"{x:.9f}").quantize(Decimal("0.001"), rounding=ROUND_HALF_UP))
 
 
 out += ["## 3. Universal conductivity sigma/sigma_free = C_J/C_J,free of the fermion-number current", "",
-        "Pole-free two-sided Pade approximants matching the eps^3 series and the free value 1 at d = 2.  For chiral Ising the",
-        "approximants with the full 2 + eps input of Diab et al. are in `results/pade_3d.md`.  Large N: 1 - 64 n_s/(9 pi^2 N).", "",
-        "| model (graphene order) | N=8: eps | eps^2 | eps^3 | N=8, d=3 Pade | large N | N=4, d=3 Pade | large N |",
-        "|---|---|---|---|---|---|---|---|"]
+        "Coefficients of the eps-expansion, and ranges at d = 3 of the pole-free Pade approximants by input: the 4 - eps series through",
+        "the order given, with the free value 1 at d = 2 ('d=2'), without it ('only'), or with the 2 + eps series of Diab et al. ('2+eps').",
+        "Estimate: the full range of all approximants with eps^3 input.  Large N: 1 - 64 n_s/(9 pi^2 N).", ""]
 names = {"chiral Ising": "CDW", "chiral XY": "Kekule", "chiral Heisenberg": "Neel"}
-for model in ns:
-    a8, v8 = sigma(model, 8)
-    _, v4 = sigma(model, 4)
-    lN = lambda N: 1 - 64 * ns[model] / (9 * np.pi**2 * N)
-    out.append(f"| {model} ({names[model]}) | {f4(a8[1])} | {f4(a8[2])} | {f4(a8[3])} | {min(v8):.3f} – {max(v8):.3f} | {lN(8):.3f} "
-               f"| {min(v4):.3f} – {max(v4):.3f} | {lN(4):.3f} |")
+cond = {(m, N): conductivity(m, N) for N in (8, 4) for m in ns}
+large_n = lambda m, N: 1 - 64 * ns[m] / (9 * np.pi**2 * N)
+rng = lambda v: f"{f3(min(v))} – {f3(max(v))}" if v else "---"
+out += ["| | " + " | ".join(f"{m} ({names[m]}), N={N}" for m, N in cond) + " |", "|---" * (len(cond) + 1) + "|"]
+out += [f"| coefficient of {o} | " + " | ".join(f4(a[k]) for a, _ in cond.values()) + " |"
+        for k, o in ((1, "eps"), (2, "eps^2"), (3, "eps^3"))]
+out += [f"| {k} | " + " | ".join(rng(r.get(k, [])) for _, r in cond.values()) + " |"
+        for k in ("eps and d=2", "eps^2 and d=2", "eps^3 and d=2", "eps^3 only", "eps^3 and 2+eps", "estimate")]
+out += ["| large N | " + " | ".join(f3(large_n(*k)) for k in cond) + " |", ""]
+check("the ranges with eps and eps^2 input do not overlap in any of the six cases",
+      all(max(r["eps^2 and d=2"]) < min(r["eps and d=2"]) for _, r in cond.values()))
+check("the estimate contains the large-N value in all six cases",
+      all(min(r["estimate"]) <= large_n(*k) <= max(r["estimate"]) for k, (_, r) in cond.items()))
+check("at N = 8 the estimate contains the range with eps^2 input",
+      all(min(r["estimate"]) <= min(r["eps^2 and d=2"]) and max(r["eps^2 and d=2"]) <= max(r["estimate"])
+          for (m, N), (_, r) in cond.items() if N == 8))
 out += ["", "Validation at N = 400: N (C_J/C_J,free - 1) from the same approximants, against the exact large-N value -64 n_s/(9 pi^2).", "",
-        "| model | Pade range | exact | max deviation |", "|---|---|---|---|"]
+        "| model | Pade range | exact | max deviation | deviation without the d = 2 value |", "|---|---|---|---|---|"]
 for model in ns:
-    _, v = sigma(model, 400)
-    v = [400 * (x - 1) for x in v]
+    _, r = conductivity(model, 400)
+    v, w = ([400 * (x - 1) for x in r[k]] for k in ("eps^3 and d=2", "eps^3 only"))
     ex = -64 * ns[model] / (9 * np.pi**2)
     dev = max(abs(x / ex - 1) for x in v)
-    out.append(f"| {model} | {min(v):.3f} – {max(v):.3f} | {ex:.3f} | {100 * dev:.0f}% |")
+    out.append(f"| {model} | {min(v):.3f} – {max(v):.3f} | {ex:.3f} | {100 * dev:.0f}% | {100 * max(abs(x / ex - 1) for x in w):.0f}% |")
     check(f"{model}: N = 400 approximants bracket the exact large-N value, within 12%", min(v) <= ex <= max(v) and dev < 0.12)
 out.append("")
 
@@ -131,6 +151,11 @@ out += ["## 4. Semimetal-superconductor transition on a topological-insulator su
         f"sigma = (5/16) sigma/sigma_free e^2/hbar = (9/8) tau_RR e^2/hbar = {float(sp.Rational(5, 16) * sig):.4f} e^2/hbar "
         "(the value from the free-theory ratio C_J/C_T = 5/3 would be 0.2271)", ""]
 check("(5/16)(9/10) C_T/C_T,free = (9/8) tau_RR", sp.simplify(sp.Rational(5, 16) * sig - sp.Rational(9, 8) * tau) == 0)
+xyz = sp.Rational(9, 8) * 3 * tau                                  # XYZ model: three chirals of R-charge 2/3, electric current 3 J^R
+out += ["", "Three surface Dirac cones (XYZ model; Jian, Lin, Maciejko and Yao, arXiv:1609.02146): tau_RR is three times the value above and the",
+        f"electric current is again 3 J^R, so sigma = (27/8) tau_RR(WZ) e^2/hbar = {float(xyz):.4f} e^2/hbar (published, with 5/4 in place of 9/8: "
+        f"{float(sp.Rational(15, 4) * tau):.4f}).  The eps-expansion check of the factor for this current is in `results/ftilde_flavor.md`.", ""]
+check("XYZ model: sigma = (16 pi - 9 sqrt3)/(18 pi)", sp.simplify(xyz - (16 * sp.pi - 9 * sp.sqrt(3)) / (18 * sp.pi)) == 0)
 out.append("")
 
 # ------------------------------------------------------------------ 5. Gross-Neveu-Yukawa at large N: 1/N and 1/N^2

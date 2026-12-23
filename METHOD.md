@@ -178,7 +178,7 @@ L₃, and hence the three-loop β_λ, does not enter. `Theory.CT3` and `Theory.C
 
 ## 9. Estimates in d = 3
 
-Two-sided Padé approximants P(ε)/Q(ε) match the 4 − ε series and, where available, the exact d = 2 value or the 2 + ε series of Diab et al. Only approximants without poles for 2 ≤ d ≤ 4 are kept, and their spread is quoted (`ctcj/pade.py`, `scripts/pade3d.py`, `scripts/plot_pade.py`, `scripts/liendo_rong.py`). For the conductivities the d = 2 input is the free value, and for the Liendo–Rong and matrix-model fixed points, whose d = 2 limits are unknown, only the 4 − ε series is used (`scripts/paper_tables.py`, `matrix/make_results.py`).
+Two-sided Padé approximants P(ε)/Q(ε) match the 4 − ε series and, where available, the exact d = 2 value or the 2 + ε series of Diab et al. Only approximants without poles for 2 ≤ d ≤ 4 are kept, and their spread is quoted (`ctcj/pade.py`, `scripts/pade3d.py`, `scripts/plot_pade.py`, `scripts/liendo_rong.py`). For the conductivities the d = 2 input is the free value; this is an assumption for chiral XY and Heisenberg at finite N, so the estimates also include the approximants of the 4 − ε series alone. For the Liendo–Rong and matrix-model fixed points, whose d = 2 limits are unknown, only the 4 − ε series is used (`scripts/paper_tables.py`, `matrix/make_results.py`).
 
 ## 10. Reproducing everything
 
@@ -193,7 +193,7 @@ Without `--integrals`, all cached integrals are kept and everything downstream i
 2. optionally, all integrals;
 3. flavor decompositions, β-insertions and Ward relations;
 4. the assembly of C_T and C_J at all orders with all checks;
-5. the three-loop β-function checks;
+5. the three-loop β-function checks and the F̃-maximization check of C_J;
 6. the chiral-model tables, the N=2 R-current check, the conductivities and the 1/N² coefficients;
 7. the d = 3, Liendo–Rong and matrix-model results;
 8. the odd fermion loops of 3d-only theories and the 𝒩=1 supercurrent and flavour-current relations that fix them;
@@ -207,13 +207,14 @@ It then compares the regenerated results with the published ones and writes a su
 | C_T at O(ε³) | `scripts/decompose4.py`, `scripts/compute_results4.py` | `results/coefficients4_T.json` |
 | C_J at O(ε³); N=2 supersymmetry check | `scripts/decompose4J.py`, `scripts/compute_results4J.py`, `scripts/susy_check4.py` | `results/coefficients4_J.json` |
 | chiral Ising, XY and Heisenberg models through ε³ (table) | `scripts/paper_tables.py` | `results/paper_tables.md` §1 |
+| C_J of flavor currents from F̃-maximization at fixed points with four supercharges; electric current of the XYZ model (appendix B.3, §6.2) | `scripts/ftilde_flavor.py` | `results/ftilde_flavor.md` |
 | U(1) current vs. R-current at the N=2 point, factor 9(d−2)/((d−1)(d+2)) | `scripts/paper_tables.py` | `results/paper_tables.md` §2 |
 | Gross–Neveu–Yukawa model at large N: C_T1, C_J1, C_T2, C_J2 | `scripts/paper_tables.py` | `results/paper_tables.md` §5 |
 | Liendo–Rong fixed points | `scripts/liendo_rong.py` | `results/liendo_rong.md` |
 | matrix GNY models (table) and planar limit | `matrix/make_results.py`, `matrix/check.py` | `results/matrix_models.md` |
 | estimates in d = 3 (table and figure) | `scripts/pade3d.py`, `scripts/plot_pade.py`, `matrix/make_results.py` | `results/pade_3d.md`, `results/pade_3d.pdf` |
 | Gross–Neveu estimates in d = 3 | `scripts/pade3d.py` | `results/pade_3d.md` |
-| universal conductivity (graphene table; topological-insulator surface) | `scripts/paper_tables.py` | `results/paper_tables.md` §3–4 |
+| universal conductivity (table 7: graphene, ranges by input; topological-insulator surface with one and three Dirac cones) | `scripts/paper_tables.py` | `results/paper_tables.md` §3–4 |
 | three-loop input checks | `scripts/check_betas3.py`, `scripts/check_gny3loop.py` | logs |
 | G-scheme sums per invariant, diagram counts | `scripts/tabulate_gscheme.py`, `scripts/make_tables.py` | `results/gscheme_totals.md`, `results/gscheme4.tex`, `results/diagram_counts.tex` |
 | odd fermion loops in 3d-only theories: the ⟨TT⟩ and ⟨JJ⟩ diagrams and their dependence on the continuation (§3.4, appendix E, table 9) | `scripts/odd_traces.py`, `ctcj/odd3.py` | `results/odd_traces.md`; see `ODD_LOOPS.md` |

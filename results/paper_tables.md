@@ -38,24 +38,36 @@ C_J/C_J,free (U(1) current, charges 1 and 2) = -89*epsilon**3/864 + epsilon**3*z
 
 ## 3. Universal conductivity sigma/sigma_free = C_J/C_J,free of the fermion-number current
 
-Pole-free two-sided Pade approximants matching the eps^3 series and the free value 1 at d = 2.  For chiral Ising the
-approximants with the full 2 + eps input of Diab et al. are in `results/pade_3d.md`.  Large N: 1 - 64 n_s/(9 pi^2 N).
+Coefficients of the eps-expansion, and ranges at d = 3 of the pole-free Pade approximants by input: the 4 - eps series through
+the order given, with the free value 1 at d = 2 ('d=2'), without it ('only'), or with the 2 + eps series of Diab et al. ('2+eps').
+Estimate: the full range of all approximants with eps^3 input.  Large N: 1 - 64 n_s/(9 pi^2 N).
 
-| model (graphene order) | N=8: eps | eps^2 | eps^3 | N=8, d=3 Pade | large N | N=4, d=3 Pade | large N |
-|---|---|---|---|---|---|---|---|
-| chiral Ising (CDW) | -0.1071 | -0.0193 | +0.0314 | 0.904 – 0.927 | 0.910 | 0.843 – 0.895 | 0.820 |
-| chiral XY (Kekule) | -0.2500 | -0.0217 | +0.0694 | 0.785 – 0.831 | 0.820 | 0.645 – 0.686 | 0.640 |
-| chiral Heisenberg (Neel) | -0.4500 | -0.0111 | +0.1665 | 0.640 – 0.738 | 0.730 | 0.428 – 0.489 | 0.460 |
+| | chiral Ising (CDW), N=8 | chiral XY (Kekule), N=8 | chiral Heisenberg (Neel), N=8 | chiral Ising (CDW), N=4 | chiral XY (Kekule), N=4 | chiral Heisenberg (Neel), N=4 |
+|---|---|---|---|---|---|---|
+| coefficient of eps | -0.1071 | -0.2500 | -0.4500 | -0.1500 | -0.3750 | -0.7500 |
+| coefficient of eps^2 | -0.0193 | -0.0217 | -0.0111 | -0.0479 | -0.0569 | -0.0051 |
+| coefficient of eps^3 | +0.0314 | +0.0694 | +0.1665 | +0.0404 | +0.0565 | +0.1774 |
+| eps and d=2 | 0.946 – 0.949 | 0.875 – 0.889 | 0.775 – 0.816 | 0.925 – 0.930 | 0.813 – 0.842 | 0.625 – 0.727 |
+| eps^2 and d=2 | 0.910 – 0.913 | 0.802 – 0.813 | 0.657 – 0.692 | 0.864 – 0.871 | 0.690 – 0.725 | 0.435 – 0.542 |
+| eps^3 and d=2 | 0.904 – 0.927 | 0.785 – 0.831 | 0.640 – 0.738 | 0.843 – 0.895 | 0.645 – 0.686 | 0.428 – 0.489 |
+| eps^3 only | 0.886 – 0.905 | 0.745 – 0.798 | 0.549 – 0.705 | 0.824 – 0.843 | 0.596 – 0.625 | 0.250 – 0.422 |
+| eps^3 and 2+eps | 0.912 – 0.914 | --- | --- | 0.814 – 0.854 | --- | --- |
+| estimate | 0.886 – 0.927 | 0.745 – 0.831 | 0.549 – 0.738 | 0.814 – 0.895 | 0.596 – 0.686 | 0.250 – 0.489 |
+| large N | 0.910 | 0.820 | 0.730 | 0.820 | 0.640 | 0.460 |
+
+- the ranges with eps and eps^2 input do not overlap in any of the six cases: **PASS**
+- the estimate contains the large-N value in all six cases: **PASS**
+- at N = 8 the estimate contains the range with eps^2 input: **PASS**
 
 Validation at N = 400: N (C_J/C_J,free - 1) from the same approximants, against the exact large-N value -64 n_s/(9 pi^2).
 
-| model | Pade range | exact | max deviation |
-|---|---|---|---|
-| chiral Ising | -0.802 – -0.690 | -0.721 | 11% |
+| model | Pade range | exact | max deviation | deviation without the d = 2 value |
+|---|---|---|---|---|
+| chiral Ising | -0.802 – -0.690 | -0.721 | 11% | 24% |
 - chiral Ising: N = 400 approximants bracket the exact large-N value, within 12%: **PASS**
-| chiral XY | -1.607 – -1.379 | -1.441 | 12% |
+| chiral XY | -1.607 – -1.379 | -1.441 | 12% | 25% |
 - chiral XY: N = 400 approximants bracket the exact large-N value, within 12%: **PASS**
-| chiral Heisenberg | -2.415 – -2.066 | -2.162 | 12% |
+| chiral Heisenberg | -2.415 – -2.066 | -2.162 | 12% | 26% |
 - chiral Heisenberg: N = 400 approximants bracket the exact large-N value, within 12%: **PASS**
 
 ## 4. Semimetal-superconductor transition on a topological-insulator surface (N=2 super-Ising)
@@ -67,6 +79,11 @@ sigma/sigma_free = (9/10) C_T/C_T,free = 8*(-9*sqrt(3) + 16*pi)/(135*pi) = 0.654
 sigma = (5/16) sigma/sigma_free e^2/hbar = (9/8) tau_RR e^2/hbar = 0.2044 e^2/hbar (the value from the free-theory ratio C_J/C_T = 5/3 would be 0.2271)
 
 - (5/16)(9/10) C_T/C_T,free = (9/8) tau_RR: **PASS**
+
+Three surface Dirac cones (XYZ model; Jian, Lin, Maciejko and Yao, arXiv:1609.02146): tau_RR is three times the value above and the
+electric current is again 3 J^R, so sigma = (27/8) tau_RR(WZ) e^2/hbar = 0.6132 e^2/hbar (published, with 5/4 in place of 9/8: 0.6814).  The eps-expansion check of the factor for this current is in `results/ftilde_flavor.md`.
+
+- XYZ model: sigma = (16 pi - 9 sqrt3)/(18 pi): **PASS**
 
 ## 5. Gross-Neveu-Yukawa model at large N
 
